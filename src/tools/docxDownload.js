@@ -13,11 +13,12 @@ export async function requestDocxDownload({ endpoint, body, filename }) {
   }
 
   const blob = await response.blob();
+  const responseFilename = response.headers.get("X-Doc-Kit-Filename");
+  const downloadFilename = responseFilename ? decodeURIComponent(responseFilename) : filename;
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = filename;
+  link.download = downloadFilename;
   link.click();
   URL.revokeObjectURL(url);
 }
-

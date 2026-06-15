@@ -8,14 +8,18 @@
     "dev:client": "vite",
     "dev:server": "node server/docKitServer.js",
     "dev:all": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:vercel": "npx vercel dev",
+    "test": "node --test",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
     "concurrently": "^8.2.2",
+    "docx": "^9.5.1",
     "express": "^4.21.2",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "sharp": "^0.33.5"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.4.1",

@@ -15,12 +15,6 @@
 npm install
 ```
 
-安装 Python 脚本依赖：
-
-```sh
-pip3 install -r requirements.txt
-```
-
 仅启动前端：
 
 ```sh
@@ -41,13 +35,28 @@ npm run dev:all
 
 本地 API 默认监听 `http://localhost:3456`，可通过 `DOC_KIT_API_PORT` 修改。
 
+使用 Vercel 本地开发模式：
+
+```sh
+npm run dev:vercel
+```
+
+## Vercel 部署
+
+项目已提供 `api/` 目录下的 Node Serverless API：
+
+- `GET /api/health`
+- `POST /api/xhs-to-docx`
+- `POST /api/wechat-to-docx`
+
+部署到 Vercel 时，前端仍使用相同的 `/api/*` 相对路径。Word 生成依赖 npm 包 `docx`，WebP 等图片转换依赖 `sharp`。
+
 ## 数据流
 
 ```txt
 浏览器表单
   -> POST /api/xhs-to-docx 或 /api/wechat-to-docx
-  -> server/docKitServer.js
-  -> scripts/generate_xhs_image_docx.py 或 scripts/generate_wechat_article_docx.py
+  -> api/xhs-to-docx.js 或 api/wechat-to-docx.js
+  -> server/docx/* Node 转换器
   -> 浏览器下载 .docx
 ```
-
