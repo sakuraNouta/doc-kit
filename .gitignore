@@ -2,4 +2,8 @@ node_modules
 dist
 .DS_Store
 *.local
+tmp
+output
+*.pyc
+__pycache__
 
