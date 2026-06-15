@@ -33,7 +33,7 @@ app.post("/api/xhs-to-docx", express.json({ limit: "10mb" }), async (request, re
 });
 
 app.post("/api/wechat-to-docx", express.json({ limit: "10mb" }), async (request, response) => {
-  const { url: articleUrl, html: htmlContent } = request.body || {};
+  const { url: articleUrl, html: htmlContent, imagesOnly = false } = request.body || {};
   const requestId = `wechat-${Date.now().toString(36)}`;
 
   if (!articleUrl && !htmlContent) {
@@ -44,8 +44,8 @@ app.post("/api/wechat-to-docx", express.json({ limit: "10mb" }), async (request,
   await runDocxConverter({
     requestId,
     response,
-    converter: () => generateWeChatDocx({ url: articleUrl, html: htmlContent }),
-    outputFilename: "wechat-article.docx",
+    converter: () => generateWeChatDocx({ url: articleUrl, html: htmlContent, imagesOnly }),
+    outputFilename: imagesOnly ? "wechat-images.docx" : "wechat-article.docx",
     successLogName: "wechat-to-docx",
   });
 });

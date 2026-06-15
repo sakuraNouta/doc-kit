@@ -5,6 +5,7 @@ export function WechatToWord({ titleId }) {
   const [url, setUrl] = useState("");
   const [html, setHtml] = useState("");
   const [htmlMode, setHtmlMode] = useState(false);
+  const [imagesOnly, setImagesOnly] = useState(false);
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
@@ -22,13 +23,13 @@ export function WechatToWord({ titleId }) {
 
     setPending(true);
     setError("");
-    setStatus("正在提取正文并生成 Word 文档...");
+    setStatus(imagesOnly ? "正在提取图片并生成 Word 文档..." : "正在提取正文并生成 Word 文档...");
 
     try {
       await requestDocxDownload({
         endpoint: "/api/wechat-to-docx",
-        body: useUrl ? { url: url.trim() } : { html },
-        filename: "wechat-article.docx",
+        body: useUrl ? { url: url.trim(), imagesOnly } : { html, imagesOnly },
+        filename: imagesOnly ? "wechat-images.docx" : "wechat-article.docx",
       });
       setStatus("Word 文档已生成并下载。");
     } catch (convertError) {
@@ -89,9 +90,22 @@ export function WechatToWord({ titleId }) {
           </label>
         )}
 
+        <label className="choice-field">
+          <input
+            type="checkbox"
+            checked={imagesOnly}
+            onChange={(event) => {
+              setImagesOnly(event.target.checked);
+              setError("");
+              setStatus("");
+            }}
+          />
+          <span>只导出文章图片</span>
+        </label>
+
         <div className="action-row">
           <button type="button" className="primary-button" onClick={handleConvert} disabled={pending}>
-            {pending ? "生成中..." : "提取正文并下载 Word"}
+            {pending ? "生成中..." : imagesOnly ? "提取图片并下载 Word" : "提取正文并下载 Word"}
           </button>
           <button type="button" className="secondary-button" onClick={handleModeToggle}>
             {htmlMode ? "改用链接" : "手动粘贴 HTML"}
@@ -104,4 +118,3 @@ export function WechatToWord({ titleId }) {
     </article>
   );
 }
-

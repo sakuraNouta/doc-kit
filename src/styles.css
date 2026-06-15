@@ -197,6 +197,21 @@ h1 {
   box-shadow: 0 0 0 3px rgb(39 93 100 / 14%);
 }
 
+.choice-field {
+  align-items: center;
+  color: #384352;
+  display: flex;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.choice-field input {
+  accent-color: #275d64;
+  height: 18px;
+  width: 18px;
+}
+
 .action-row {
   align-items: center;
   display: flex;
@@ -274,4 +289,3 @@ h1 {
     width: 100%;
   }
 }
-

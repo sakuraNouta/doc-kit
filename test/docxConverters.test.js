@@ -4,7 +4,7 @@ import {
   extractXhsNoteFromHtml,
   extractXhsNoteFromInitialState,
 } from "../server/docx/xhsConverter.js";
-import { parseWeChatArticleHtml } from "../server/docx/wechatConverter.js";
+import { generateWeChatDocx, parseWeChatArticleHtml } from "../server/docx/wechatConverter.js";
 
 test("extractXhsNoteFromHtml reads ordered unique slide images and title", () => {
   const html = `
@@ -92,4 +92,38 @@ test("parseWeChatArticleHtml extracts metadata, text blocks, and deduped images"
     { kind: "blockquote", text: "引用内容" },
     { kind: "image", imageUrl: "https://example.com/image.webp" },
   ]);
+});
+
+test("generateWeChatDocx can build an image-only document from article images", async () => {
+  const imageUrl = "https://example.com/wechat-image.png";
+  const html = `
+    <html>
+      <body>
+        <h1 id="activity-name">微信图片文章</h1>
+        <div id="js_content">
+          <p>这一段不应该进入图片版 Word</p>
+          <p><img data-src="${imageUrl}"></p>
+        </div>
+      </body>
+    </html>
+  `;
+  const calls = [];
+
+  const result = await generateWeChatDocx(
+    { html, imagesOnly: true },
+    {
+      downloadImage: async (url) => ({ imageUrl: url, data: Buffer.from("image") }),
+      buildImageOnlyDocx: async (assets) => {
+        calls.push(assets);
+        return Buffer.from("image-only-docx");
+      },
+      buildWeChatDocx: async () => {
+        throw new Error("不应生成带正文的微信 Word");
+      },
+    },
+  );
+
+  assert.equal(result.title, "微信图片文章");
+  assert.deepEqual(result.buffer, Buffer.from("image-only-docx"));
+  assert.deepEqual(calls, [[{ imageUrl, data: Buffer.from("image") }]]);
 });

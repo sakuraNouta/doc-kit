@@ -1,4 +1,4 @@
-import { buildWeChatDocx } from "./docxBuilder.js";
+import { buildImageOnlyDocx, buildWeChatDocx } from "./docxBuilder.js";
 import { DEFAULT_USER_AGENT, downloadImage, fetchHtml } from "./imageAssets.js";
 import {
   absolutizeProtocolUrl,
@@ -17,7 +17,14 @@ const WECHAT_HEADERS = {
 
 const SKIP_BLOCK_PATTERN = /<(script|style|noscript|svg|iframe|video)\b[\s\S]*?<\/\1>/gi;
 
-export async function generateWeChatDocx({ url, html }) {
+export async function generateWeChatDocx(
+  { url, html, imagesOnly = false },
+  {
+    buildImageOnlyDocx: imageOnlyDocxBuilder = buildImageOnlyDocx,
+    buildWeChatDocx: weChatDocxBuilder = buildWeChatDocx,
+    downloadImage: imageDownloader = downloadImage,
+  } = {},
+) {
   const sourceHtml = url ? await fetchHtml(url, WECHAT_HEADERS) : html;
   const article = parseWeChatArticleHtml(sourceHtml);
   const imageAssets = new Map();
@@ -26,11 +33,22 @@ export async function generateWeChatDocx({ url, html }) {
     if (block.kind !== "image" || imageAssets.has(block.imageUrl)) {
       continue;
     }
-    imageAssets.set(block.imageUrl, await downloadImage(block.imageUrl, WECHAT_HEADERS));
+    imageAssets.set(block.imageUrl, await imageDownloader(block.imageUrl, WECHAT_HEADERS));
+  }
+
+  if (imagesOnly) {
+    if (!imageAssets.size) {
+      throw new Error("正文容器已找到，但未提取到图片。");
+    }
+
+    return {
+      buffer: await imageOnlyDocxBuilder([...imageAssets.values()]),
+      title: article.title,
+    };
   }
 
   return {
-    buffer: await buildWeChatDocx(article, imageAssets),
+    buffer: await weChatDocxBuilder(article, imageAssets),
     title: article.title,
   };
 }
