@@ -6,6 +6,7 @@
 
 - 小红书转 Word：输入帖子链接，或粘贴包含轮播图片的 HTML，生成图片版 Word 文档。
 - 微信文章转 Word：输入公众号文章链接，或粘贴完整文章 HTML，生成排版后的 Word 文档；可选择只导出文章图片。
+- PDF 拆分：在浏览器本地上传 PDF、读取页数，并按连续页码范围下载新的 PDF 文件。
 
 ## 开发
 
@@ -49,7 +50,7 @@ npm run dev:vercel
 - `POST /api/xhs-to-docx`
 - `POST /api/wechat-to-docx`
 
-部署到 Vercel 时，前端仍使用相同的 `/api/*` 相对路径。Word 生成依赖 npm 包 `docx`，WebP 等图片转换依赖 `sharp`。
+部署到 Vercel 时，前端仍使用相同的 `/api/*` 相对路径。Word 生成依赖 npm 包 `docx`，WebP 等图片转换依赖 `sharp`。PDF 拆分在浏览器本地完成，依赖 `pdf-lib`。
 
 ## 数据流
 
@@ -59,4 +60,8 @@ npm run dev:vercel
   -> api/xhs-to-docx.js 或 api/wechat-to-docx.js
   -> server/docx/* Node 转换器
   -> 浏览器下载 .docx
+
+浏览器选择 PDF
+  -> pdf-lib 本地读取页数和复制页码范围
+  -> 浏览器下载 .pdf
 ```

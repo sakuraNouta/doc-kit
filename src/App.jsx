@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PdfSplit } from "./tools/PdfSplit.jsx";
 import { WechatToWord } from "./tools/WechatToWord.jsx";
 import { XhsToWord } from "./tools/XhsToWord.jsx";
 
@@ -14,6 +15,12 @@ const TOOLS = [
     title: "微信文章转 Word",
     description: "提取公众号正文结构，生成适合归档和二次编辑的 Word 文档。",
     component: WechatToWord,
+  },
+  {
+    id: "pdf-split",
+    title: "PDF 拆分",
+    description: "上传 PDF，按页码范围拆分并下载新文件。",
+    component: PdfSplit,
   },
 ];
 
@@ -54,4 +61,3 @@ function App() {
 }
 
 export default App;
-

@@ -185,6 +185,10 @@ h1 {
   width: 100%;
 }
 
+.field input[type="file"] {
+  cursor: pointer;
+}
+
 .field textarea {
   line-height: 1.6;
   min-height: 280px;
@@ -217,6 +221,34 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.range-fields {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pdf-summary {
+  align-items: center;
+  background: #f7f1e7;
+  border: 1px solid #e1d7c6;
+  border-radius: 8px;
+  color: #31404f;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+}
+
+.pdf-summary strong {
+  overflow-wrap: anywhere;
+}
+
+.pdf-summary span {
+  color: #627081;
+  font-weight: 800;
 }
 
 .primary-button,
@@ -282,6 +314,10 @@ h1 {
 
   .panel-surface {
     padding: 20px;
+  }
+
+  .range-fields {
+    grid-template-columns: 1fr;
   }
 
   .primary-button,
